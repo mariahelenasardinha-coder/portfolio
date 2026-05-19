@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helena Sardinha — Community &amp; Content Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,400&family=Italiana&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #f5f0e3;
+    --cream-deep: #ece5d3;
+    --ink: #14140f;
+    --ink-soft: #2a2a22;
+    --lime: #9de042;
+    --lime-deep: #7cc12a;
+    --sky: #a8d5e8;
+    --coral: #ff7a59;
+    --pink: #f4c2d0;
+    --yellow: #ffd96b;
+    --muted: #6a6a5a;
+  }
+
+  html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    padding: 70px 80px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* SHARED TYPOGRAPHY */
+  .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+
+  .script {
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    font-style: italic;
+  }
+
+  .tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 60ch;
+  }
+
+  /* SIDE NAV DOTS */
+  .nav-dots {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 100;
+  }
+  .nav-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(20, 20, 15, 0.18);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+  }
+  .nav-dot:hover { background: rgba(20, 20, 15, 0.4); }
+  .nav-dot.active {
+    background: var(--ink);
+    transform: scale(1.4);
+  }
+
+  /* SLIDE COUNTER */
+  .slide-counter {
+    position: fixed;
+    left: 28px;
+    bottom: 28px;
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    color: var(--ink);
+    z-index: 100;
+    letter-spacing: 0.04em;
+  }
+  .slide-counter .current {
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  /* ━━━━━━━━━━━━━━ SLIDE 1: COVER ━━━━━━━━━━━━━━ */
+  #cover {
+    padding: 60px 80px 60px;
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .cover-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: center;
+  }
+
+  .cover-left { padding-right: 40px; position: relative; z-index: 2; }
+
+  .cover-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .cover-eyebrow .dot {
+    width: 8px; height: 8px;
+    background: var(--ink);
+    border-radius: 50%;
+  }
+
+  #cover h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(72px, 11vw, 168px);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    font-variation-settings: "opsz" 144, "SOFT" 80;
+    color: var(--ink);
+  }
+
+  #cover h1 .first { display: block; }
+  #cover h1 .second {
+    display: block;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .cover-subtitle {
+    margin-top: 36px;
+    font-family: 'Italiana', serif;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.3;
+    color: var(--ink-soft);
+    max-width: 420px;
+  }
+
+  .cover-meta {
+    margin-top: 50px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .meta-pill {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .meta-pill.lime { background: var(--lime); color: var(--ink); }
+  .meta-pill.coral { background: var(--coral); color: var(--cream); }
+  .meta-pill.sky { background: var(--sky); color: var(--ink); }
+
+  .cover-right {
+    position: relative;
+    height: 100%;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Decorative color blocks composition */
+  .block-comp { position: relative; width: 100%; height: 480px; }
+  .block-comp .b1 {
+    position: absolute;
+    width: 280px; height: 280px;
+    background: var(--lime);
+    top: 30px; right: 80px;
+    border-radius: 4px;
+    transform: rotate(-3deg);
+  }
+  .block-comp .b2 {
+    position: absolute;
+    width: 200px; height: 200px;
+    background: var(--coral);
+    bottom: 50px; left: 60px;
+    border-radius: 4px;
+    transform: rotate(4deg);
+  }
+  .block-comp .b3 {
+    position: absolute;
+    width: 140px; height: 140px;
+    background: var(--sky);
+    top: 120px; left: 130px;
+    border-radius: 4px;
+    transform: rotate(-2deg);
+  }
+  .block-comp .b4 {
+    position: absolute;
+    width: 100px; height: 100px;
+    background: var(--yellow);
+    bottom: 130px; right: 50px;
+    border-radius: 50%;
+  }
+  .block-comp .b5 {
+    position: absolute;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 88px;
+    top: 180px; right: 180px;
+    color: var(--ink);
+    transform: rotate(-8deg);
+    line-height: 1;
+  }
+
+  /* Crown SVG */
+  .crown {
+    position: absolute;
+    bottom: 70px;
+    right: 100px;
+    width: 70px;
+  }
+
+  /* Dotted connector line */
+  .connector-line {
+    position: absolute;
+    top: 50%; left: 0;
+    width: 60px;
+    border-top: 2px dotted var(--ink);
+    transform: translateY(-50%);
+  }
+
+  /* ━━━━━━━━━━━━━━ SLIDE 2: PROFILE ━━━━━━━━━━━━━━ */
+  #profile { background: var(--cream); padding: 80px; }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 80px;
+    align-items: center;
+    flex: 1;
+  }
+
+  .profile-left .label-script {
+    font-family: 'Italiana', serif;
+    font-size: 26px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .profile-left .label-display {
+    font-family: 'Fraunces', serif;
+    font-size: 68px;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 36px;
+    font-variation-settings: "opsz" 144;
+  }
+
+  .stat-blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .stat-block {
+    padding: 22px 20px;
+    border-radius: 12px;
+  }
+  .stat-block.lime { background: var(--lime); }
+  .stat-block.sky { background: var(--sky); }
+  .stat-block.coral { background: var(--coral); color: var(--cream); }
+  .stat-block.yellow { background: var(--yellow); }
+
+  .stat-block .n {
+    font-family: 'Fraunces', serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .stat-block .l {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  .profile-right .small-tag {
+    color: var(--coral);
+    margin-bottom: 14px;
+  }
+
+  .profile-right h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
+    font-variation-settings: "opsz" 144;
+  }
+
+  .profile-right h2 em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .skill-pill {
+    border: 1.5px solid var(--ink);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    background: transparent;
+    transition: all 0.2s;
+  }
+  .skill-pill:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .skill-pill.filled { background: var(--ink); color: var(--cream); }
+
+  /* ━━━━━━━━━━━━━━ SLIDE 3: CASE 01 ━━━━━━━━━━━━━━ */
+  #case01 { background: var(--cream); padding: 70px 80px; gap: 30px; }
+
+  .case-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 36px;
+    margin-bottom: 14px;
+  }
+  .case-number {
+    font-family: 'Fraunces', serif;
+    font-size: 200px;
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    color: var(--lime-deep);
+    flex-shrink: 0;
+  }
+
+  .case-title-block .tag { color: var(--muted); margin-bottom: 16px; display: block; }
+  .case-title-block h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    font-variation-settings: "opsz" 144;
+  }
+  .case-title-block h2 em { font-style: italic; font-weight: 300; }
+
+  .case01-content {
+    display: grid;
+    grid-template-columns: 1.3fr 2fr;
+    gap: 50px;
+    align-items: flex-start;
+    margin-top: 12px;
+  }
+
+  .case-intro p { margin-bottom: 14px; }
+
+  .case-intro .stats-row {
+    display: flex;
+    gap: 28px;
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(20,20,15,0.15);
+  }
+  .case-intro .stats-row .si .n {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .case-intro .stats-row .si .l {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .brand-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+
+  .brand-card {
+    padding: 24px 20px;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-card.fdl { background: var(--sky); }
+  .brand-card.bdm { background: var(--lime); }
+  .brand-card.chr { background: var(--coral); color: var(--cream); }
+
+  .brand-card .brand-num {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .brand-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.05;
+    margin-bottom: 14px;
+    letter-spacing: -0.015em;
+  }
+  .brand-card .tone {
+    font-family: 'Italiana', serif;
+    font-style: italic;
+    font-size: 17px;
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .brand-card p {
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: auto;
+  }
+
+  /* ━━━━━━━━━━━━━━ SLIDE 4: REAL POSTS ━━━━━━━━━━━━━━ */
+  #posts { background: var(--cream-deep); padding: 70px 80px; }
+
+  .posts-header {
+    margin-bottom: 34px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .posts-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    font-variation-settings: "opsz" 144;
+  }
+  .posts-header h2 em { font-style: italic; font-weight: 300; }
+  .posts-header .desc {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 320px;
+    text-align: right;
+  }
+
+  .posts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .post-cell { display: flex; flex-direction: column; }
+  .post-cell .img-frame {
+    background: var(--cream);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    aspect-ratio: 4/5;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .post-cell .img-frame.lime { background: var(--lime); }
+  .post-cell .img-frame.sky { background: var(--sky); }
+  .post-cell .img-frame.pink { background: var(--pink); }
+
+  .post-cell img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .post-cell .label-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .post-cell .num {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .post-cell .platform {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .post-cell h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .post-cell h4 em { font-style: italic; }
+  .post-cell .strategy-note {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .post-cell .result {
+    margin-top: 12px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--coral);
+    font-weight: 500;
+  }
+
+  /* ━━━━━━━━━━━━━━ SLIDE 5: CASE 02 FESTIVAL ━━━━━━━━━━━━━━ */
+  #case02 {
+    background: var(--cream);
+    padding: 70px 80px;
+  }
+
+  .festival-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    flex: 1;
+  }
+
+  .festival-left .case-num {
+    font-family: 'Fraunces', serif;
+    font-size: 200px;
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+
+  .festival-left .small-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  .festival-left h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-variation-settings: "opsz" 144;
+  }
+  .festival-left h2 em { font-style: italic; font-weight: 300; }
+
+  .festival-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .fs-cell {
+    padding: 16px 14px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 10px;
+  }
+  .fs-cell .n {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .fs-cell .l {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+    color: var(--cream);
+    opacity: 0.85;
+  }
+
+  .festival-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .festival-right img {
+    width: 100%;
+    max-width: 580px;
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(20,20,15,0.18);
+  }
+
+  .festival-right .annotation {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background: var(--yellow);
+    padding: 8px 14px;
+    border-radius: 100px;
+    font-family: 'Italiana', serif;
+    font-style: italic;
+    font-size: 16px;
+    transform: rotate(-4deg);
+    z-index: 5;
+  }
+
+  /* ━━━━━━━━━━━━━━ SLIDE 6: FESTIVAL COPY ━━━━━━━━━━━━━━ */
+  #fest-copy {
+    background: var(--lime);
+    padding: 70px 80px;
+    color: var(--ink);
+  }
+
+  .fc-header {
+    margin-bottom: 30px;
+  }
+  .fc-header .tag {
+    margin-bottom: 14px;
+    display: block;
+  }
+  .fc-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 68px;
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    font-variation-settings: "opsz" 144;
+  }
+  .fc-header h2 em { font-style: italic; font-weight: 300; }
+
+  .fc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: flex-start;
+  }
+
+  .fc-quote {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.05;
+    color: var(--ink);
+    margin: 20px 0;
+    letter-spacing: -0.02em;
+  }
+  .fc-quote-note {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    max-width: 360px;
+    margin-top: 14px;
+  }
+
+  .fc-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .fc-card {
+    background: var(--cream);
+    padding: 22px 24px;
+    border-radius: 14px;
+  }
+  .fc-card .audience-tag {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--coral);
+    margin-bottom: 12px;
+  }
+  .fc-card .copy-text {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .fc-card .copy-text strong { font-weight: 500; }
+
+  /* ━━━━━━━━━━━━━━ SLIDE 7: TAKE 2000 ━━━━━━━━━━━━━━ */
+  #take2000 {
+    background: var(--cream);
+    padding: 70px 80px;
+  }
+
+  .take-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.5fr;
+    gap: 60px;
+    align-items: center;
+    flex: 1;
+  }
+
+  .take-left {
+    position: relative;
+    text-align: center;
+  }
+
+  .take-left .case-num-mini {
+    font-family: 'Fraunces', serif;
+    font-size: 130px;
+    font-weight: 700;
+    line-height: 0.8;
+    color: var(--yellow);
+    letter-spacing: -0.04em;
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .film-cover-wrap {
+    background: var(--coral);
+    padding: 30px 40px;
+    border-radius: 18px;
+    position: relative;
+    display: inline-block;
+    transform: rotate(-1.5deg);
+  }
+  .film-cover-wrap img {
+    max-width: 280px;
+    display: block;
+    box-shadow: 0 12px 40px rgba(20,20,15,0.2);
+  }
+
+  .take-right h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 14px;
+    font-variation-settings: "opsz" 144;
+  }
+  .take-right h2 em { font-style: italic; font-weight: 300; }
+
+  .take-right .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 22px;
+  }
+
+  .learnings {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .learn-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-top: 1px solid rgba(20,20,15,0.15);
+  }
+  .learn-item:last-child { border-bottom: 1px solid rgba(20,20,15,0.15); }
+  .learn-num {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--coral);
+    letter-spacing: -0.03em;
+  }
+  .learn-content h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .learn-content p {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .take-result {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 14px 20px;
+    border-radius: 100px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .take-result .num {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--lime);
+  }
+  .take-result .lab {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  /* ━━━━━━━━━━━━━━ SLIDE 8: CONTACT ━━━━━━━━━━━━━━ */
+  #contact {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: left;
+    padding: 80px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: center;
+    flex: 1;
+  }
+
+  .contact-left .tag {
+    color: var(--lime);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .contact-left h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(80px, 11vw, 160px);
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    color: var(--cream);
+    font-variation-settings: "opsz" 144;
+  }
+  .contact-left h2 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--lime);
+  }
+
+  .contact-left .note {
+    margin-top: 30px;
+    font-family: 'Italiana', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--cream);
+    opacity: 0.85;
+    max-width: 420px;
+  }
+
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .contact-link {
+    text-decoration: none;
+    color: var(--cream);
+    display: block;
+    padding: 22px 24px;
+    border: 1px solid rgba(245, 240, 227, 0.2);
+    border-radius: 12px;
+    transition: all 0.3s;
+  }
+  .contact-link:hover {
+    background: var(--lime);
+    color: var(--ink);
+    border-color: var(--lime);
+    transform: translateX(-4px);
+  }
+  .contact-link .label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+  .contact-link:hover .label { opacity: 1; }
+  .contact-link .value {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  section.in-view > * { animation: fadeUp 0.7s ease both; }
+  section.in-view > *:nth-child(2) { animation-delay: 0.1s; }
+  section.in-view > *:nth-child(3) { animation-delay: 0.2s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1000px) {
+    section { padding: 50px 32px; }
+    .cover-grid, .profile-grid, .case01-content, .festival-layout, .take-grid, .contact-grid, .fc-grid { grid-template-columns: 1fr; gap: 40px; }
+    .posts-row, .brand-cards { grid-template-columns: 1fr; }
+    #cover h1 { font-size: 80px; }
+    .case-number, .festival-left .case-num { font-size: 120px; }
+    .nav-dots, .slide-counter { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-dots" id="navDots">
+  <button class="nav-dot active" data-idx="0" aria-label="Slide 1"></button>
+  <button class="nav-dot" data-idx="1" aria-label="Slide 2"></button>
+  <button class="nav-dot" data-idx="2" aria-label="Slide 3"></button>
+  <button class="nav-dot" data-idx="3" aria-label="Slide 4"></button>
+  <button class="nav-dot" data-idx="4" aria-label="Slide 5"></button>
+  <button class="nav-dot" data-idx="5" aria-label="Slide 6"></button>
+  <button class="nav-dot" data-idx="6" aria-label="Slide 7"></button>
+  <button class="nav-dot" data-idx="7" aria-label="Slide 8"></button>
+</nav>
+
+<div class="slide-counter">
+  <span class="current" id="curNum">01</span>
+  <span> / 08</span>
+</div>
+
+<!-- ━━━━━━━━━━━━━━ COVER ━━━━━━━━━━━━━━ -->
+<section id="cover" class="in-view">
+  <div class="cover-grid">
+    <div class="cover-left">
+      <div class="cover-eyebrow">
+        <span class="dot"></span>
+        <span class="tag">Portfolio &mdash; 2026</span>
+      </div>
+      <h1 class="display">
+        <span class="first">Helena</span>
+        <span class="second">Sardinha</span>
+      </h1>
+      <p class="cover-subtitle">A community &amp; content portfolio, in three languages and one consistent voice.</p>
+      <div class="cover-meta">
+        <span class="meta-pill lime">PT &middot; ES &middot; EN</span>
+        <span class="meta-pill">Lisbon &rarr; Barcelona</span>
+        <span class="meta-pill coral">Community Manager</span>
+      </div>
+    </div>
+    <div class="cover-right">
+      <div class="block-comp">
+        <div class="b1"></div>
+        <div class="b3"></div>
+        <div class="b4"></div>
+        <div class="b2"></div>
+        <div class="b5">portfólio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━ PROFILE ━━━━━━━━━━━━━━ -->
+<section id="profile">
+  <div class="profile-grid">
+    <div class="profile-left">
+      <p class="label-script">a quick</p>
+      <h2 class="label-display">profile.</h2>
+      <p class="body-text" style="margin-bottom: 8px;">Trilingual content and community professional. Several years across editorial planning, copywriting and social media management for cultural institutions, film productions and broadcast platforms.</p>
+      <div class="stat-blocks">
+        <div class="stat-block lime">
+          <div class="n">3</div>
+          <div class="l">Languages<br>native &amp; fluent</div>
+        </div>
+        <div class="stat-block sky">
+          <div class="n">4+</div>
+          <div class="l">Brands<br>managed</div>
+        </div>
+        <div class="stat-block coral">
+          <div class="n">630k</div>
+          <div class="l">Visitors<br>reached</div>
+        </div>
+        <div class="stat-block yellow">
+          <div class="n">3</div>
+          <div class="l">Case studies<br>ahead</div>
+        </div>
+      </div>
+    </div>
+    <div class="profile-right">
+      <span class="tag small-tag">What I do</span>
+      <h2>Content that <em>builds communities</em>, not just follower counts.</h2>
+      <p class="body-text">I write copy, plan editorial calendars, moderate communities in real time and coordinate with design and marketing across multiple brands and tones. Native Portuguese, advanced Spanish (B2), fluent English (C1).<br><br>Based in Lisbon, available for relocation to Barcelona from June 2026.</p>
+      <div class="skill-tags">
+        <span class="skill-pill filled">Community Management</span>
+        <span class="skill-pill">Content Calendar</span>
+        <span class="skill-pill">Copywriting PT/ES/EN</span>
+        <span class="skill-pill">Live Coverage</span>
+        <span class="skill-pill">Tone Adaptation</span>
+        <span class="skill-pill">Press Outreach</span>
+        <span class="skill-pill">Google Analytics</span>
+        <span class="skill-pill">Trello &middot; Notion &middot; Jira</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━ CASE 01 ━━━━━━━━━━━━━━ -->
+<section id="case01">
+  <div class="case-header">
+    <div class="case-number">01</div>
+    <div class="case-title-block">
+      <span class="tag">Case study</span>
+      <h2>Funda&ccedil;&atilde;o<br><em>Dom Lu&iacute;s I</em></h2>
+    </div>
+  </div>
+  <div class="case01-content">
+    <div class="case-intro">
+      <p class="body-text">The Funda&ccedil;&atilde;o ran 18 cultural spaces in Cascais &mdash; museums, auditoriums, gardens. I managed social media across three distinct brands, each with a different audience and tone of voice.</p>
+      <p class="body-text">One content plan, three personalities. Strategy: tone differentiation per brand, timing around cultural moments, humor as a community hook, real-time moderation across Facebook, Instagram and Twitter.</p>
+      <div class="stats-row">
+        <div class="si"><div class="n">18</div><div class="l">Cultural<br>spaces</div></div>
+        <div class="si"><div class="n">3</div><div class="l">Brands<br>active</div></div>
+        <div class="si"><div class="n">3</div><div class="l">Platforms<br>per brand</div></div>
+      </div>
+    </div>
+    <div class="brand-cards">
+      <div class="brand-card fdl">
+        <span class="brand-num">Brand 01</span>
+        <h3>Funda&ccedil;&atilde;o Dom Lu&iacute;s I</h3>
+        <p class="tone">Institutional authority. Cultural pole of Cascais.</p>
+        <p>Umbrella brand. Voice was measured, informative, anchored in heritage. Audience: media, partners, cultural community.</p>
+      </div>
+      <div class="brand-card bdm">
+        <span class="brand-num">Brand 02</span>
+        <h3>Bairro dos Museus</h3>
+        <p class="tone">Neighbourhood warmth. Cultural quarter as a living place.</p>
+        <p>Conversational, place-based, community-driven. Voice closer to the everyday life of Cascais residents and visitors.</p>
+      </div>
+      <div class="brand-card chr">
+        <span class="brand-num">Brand 03</span>
+        <h3>Casa das Hist&oacute;rias Paula Rego</h3>
+        <p class="tone">Cultural intimacy. A single artist&rsquo;s universe.</p>
+        <p>Reached 630,000 visitors in the decade. Voice focused on the work, with playful entries (humour, timing, audience involvement).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━ REAL POSTS ━━━━━━━━━━━━━━ -->
+<section id="posts">
+  <div class="posts-header">
+    <h2>Real posts<br><em>that worked.</em></h2>
+    <div class="desc">Three live examples from the Funda&ccedil;&atilde;o accounts. Original Portuguese copy, written for the specific platform, audience and moment.</div>
+  </div>
+  <div class="posts-row">
+
+    <div class="post-cell">
+      <div class="img-frame lime">
+        <img src="images/post-jamesbond.jpg" alt="James Bond post on @fundacaodluis Instagram">
+      </div>
+      <div class="label-row">
+        <span class="num">01</span>
+        <span class="platform">Instagram &mdash; @fundacaodluis</span>
+      </div>
+      <h4><em>#Espi&otilde;esemCascais</em> series</h4>
+      <p class="strategy-note">Archive data turned into a community conversation. The post connects the Casino Estoril to James Bond&rsquo;s Casino Royale, then ends with a question to drive replies and shares.</p>
+      <p class="result">&rarr; Replies &amp; saves &middot; series format extended for weeks</p>
+    </div>
+
+    <div class="post-cell">
+      <div class="img-frame pink">
+        <img src="images/post-halloween.jpg" alt="Halloween Paula Rego Facebook post">
+      </div>
+      <div class="label-row">
+        <span class="num">02</span>
+        <span class="platform">Facebook &mdash; Casa das Hist&oacute;rias</span>
+      </div>
+      <h4><em>Halloween</em> meets exhibition</h4>
+      <p class="strategy-note">Connecting a cultural moment (Halloween) to an ongoing exhibition (&ldquo;Paula Rego Looking In&rdquo;). Timely, on-brand, drove foot traffic to the museum without feeling promotional.</p>
+      <p class="result">&rarr; Cross-tagged with @BairrodosMuseus &amp; #Cascais</p>
+    </div>
+
+    <div class="post-cell">
+      <div class="img-frame sky">
+        <img src="images/post-anniversary.jpg" alt="Casa das Histórias 10 year anniversary post">
+      </div>
+      <div class="label-row">
+        <span class="num">03</span>
+        <span class="platform">Facebook &mdash; 10-year milestone</span>
+      </div>
+      <h4>The <em>community-first</em> anniversary post</h4>
+      <p class="strategy-note">Milestone post framing 630,000 visitors as a shared achievement rather than institutional pride. Leads with gratitude, tags partners, opens with &ldquo;Obrigada a todos&rdquo;.</p>
+      <p class="result">&rarr; Anniversary thread &middot; high organic reach</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━ CASE 02 FESTIVAL ━━━━━━━━━━━━━━ -->
+<section id="case02">
+  <div class="festival-layout">
+    <div class="festival-left">
+      <div class="case-num">02</div>
+      <div class="small-label">Case study &mdash; Sept/Oct 2025</div>
+      <h2>Festival Bairro<br><em>dos Museus.</em></h2>
+      <p class="body-text">Co-developed the full social media plan for the first edition of the festival: a three-week editorial calendar from announcement to post-event recap. Coverage included poster reveals, artist spotlights, live festival days and post-event photo recaps.</p>
+      <p class="body-text" style="margin-top:14px;">A young, playful brand identity meant the calendar had to balance cultural depth with the festival&rsquo;s irreverent visual energy.</p>
+      <div class="festival-stats">
+        <div class="fs-cell">
+          <div class="n">50+</div>
+          <div class="l">Artists<br>communicated</div>
+        </div>
+        <div class="fs-cell">
+          <div class="n">12</div>
+          <div class="l">Cultural<br>spaces</div>
+        </div>
+        <div class="fs-cell">
+          <div class="n">3wks</div>
+          <div class="l">Editorial<br>calendar</div>
+        </div>
+      </div>
+    </div>
+    <div class="festival-right">
+      <div class="annotation">a different colour per audience</div>
+      <img src="images/festival-posters.jpg" alt="Festival Bairro dos Museus posters">
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━ FESTIVAL COPY ━━━━━━━━━━━━━━ -->
+<section id="fest-copy">
+  <div class="fc-header">
+    <span class="tag" style="color: var(--ink);">Same event &middot; three angles</span>
+    <h2>Writing the<br>festival, three<br><em>different ways.</em></h2>
+  </div>
+  <div class="fc-grid">
+    <div>
+      <p class="fc-quote">&ldquo;Todo o bairro<br>&eacute; palco.&rdquo;</p>
+      <p class="fc-quote-note">The festival&rsquo;s central line. Written to capture cultural spaces transformed into stages. Used as the lead copy for the carousel announcing the first edition (26&mdash;28 September, Cascais).</p>
+    </div>
+    <div class="fc-cards">
+
+      <div class="fc-card">
+        <div class="audience-tag">Audience 01 &mdash; Music fans</div>
+        <p class="copy-text">A m&uacute;sica vai invadir as ruas de Cascais! Concertos intimistas, atua&ccedil;&otilde;es ao ar livre e experi&ecirc;ncias sonoras &uacute;nicas esperam por ti neste fim de semana em que todo o bairro se torna palco.<br><br><strong>📍 Entrada gratuita &middot; 🗺 festivalbairrodosmuseus.com</strong></p>
+      </div>
+
+      <div class="fc-card">
+        <div class="audience-tag">Audience 02 &mdash; Artist spotlight</div>
+        <p class="copy-text">Calcut&aacute; e Maria Amaro convocam-nos para assistir a um ritual s&oacute;nico denso no dia 27 de Setembro na Sala do &Oacute;rg&atilde;o do Museu Conde Castro Guimar&atilde;es &agrave;s 16h.<br><br>Calcut&aacute; &eacute; uma compositora e multi-instrumentista nascida em Lisboa. Une o folk, o drone e a m&uacute;sica experimental a influ&ecirc;ncias ancestrais.</p>
+      </div>
+
+      <div class="fc-card">
+        <div class="audience-tag">Audience 03 &mdash; General / all ages</div>
+        <p class="copy-text">Tr&ecirc;s dias, dezenas de experi&ecirc;ncias e um &uacute;nico esp&iacute;rito: viver a cultura em cada esquina de Cascais.<br><br>Todos os espa&ccedil;os que j&aacute; conheces sob uma nova luz, para todas as idades, para todos os gostos.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━ TAKE 2000 ━━━━━━━━━━━━━━ -->
+<section id="take2000">
+  <div class="take-grid">
+    <div class="take-left">
+      <div class="case-num-mini">03</div>
+      <div class="film-cover-wrap">
+        <img src="images/film-cover.jpg" alt="Os Dois Irmãos book cover by Germano Almeida">
+      </div>
+    </div>
+    <div class="take-right">
+      <span class="tag" style="color: var(--coral);">Case study &mdash; Take 2000, Lisbon</span>
+      <h2 style="margin-top:14px;"><em>Os Dois<br>Irm&atilde;os</em></h2>
+      <p class="subtitle">Film campaign &middot; Press &amp; social media</p>
+      <p class="body-text">Film directed by Francisco Manso, a Cape Verdean co-production based on the novel by Germano Almeida, winner of the Pr&eacute;mio Cam&otilde;es 2018. I managed the production company&rsquo;s social media throughout the campaign and led press outreach to secure cinema bookings.</p>
+      <div class="learnings">
+        <div class="learn-item">
+          <div class="learn-num">01</div>
+          <div class="learn-content">
+            <h5>Social media management</h5>
+            <p>Planned content, wrote copies and moderated the Facebook and Instagram of the production company across the full campaign window.</p>
+          </div>
+        </div>
+        <div class="learn-item">
+          <div class="learn-num">02</div>
+          <div class="learn-content">
+            <h5>Copy adaptation per audience</h5>
+            <p>From formal date-saving reminders to social-first informal posts. Same film, different reader, different tone.</p>
+          </div>
+        </div>
+        <div class="learn-item">
+          <div class="learn-num">03</div>
+          <div class="learn-content">
+            <h5>Press outreach</h5>
+            <p>Prospected media partners, contacted decision-makers by phone and email, secured coverage to support the theatrical release.</p>
+          </div>
+        </div>
+      </div>
+      <div class="take-result">
+        <span class="num">11</span>
+        <span class="lab">cinema screens in Portugal &middot; thousands of viewers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ━━━━━━━━━━━━━━ CONTACT ━━━━━━━━━━━━━━ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <span class="tag">End of portfolio</span>
+      <h2>Let&rsquo;s<br>build<br><em>something.</em></h2>
+      <p class="note">Available for relocation to Barcelona from June 2026. Open to hybrid and on-site roles across Spain.</p>
+    </div>
+    <div class="contact-right">
+      <a class="contact-link" href="mailto:mariahelenasardinha@gmail.com">
+        <div class="label">Email</div>
+        <div class="value">mariahelenasardinha@gmail.com</div>
+      </a>
+      <a class="contact-link" href="https://linkedin.com/in/helena-sardinha" target="_blank" rel="noopener">
+        <div class="label">LinkedIn</div>
+        <div class="value">linkedin.com/in/helena-sardinha</div>
+      </a>
+      <a class="contact-link" href="tel:+351912951301">
+        <div class="label">Phone</div>
+        <div class="value">+351 912 951 301</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.nav-dot');
+  const counter = document.getElementById('curNum');
+
+  dots.forEach(d => {
+    d.addEventListener('click', () => {
+      const idx = parseInt(d.dataset.idx);
+      sections[idx].scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        const index = Array.from(sections).indexOf(entry.target);
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[index]) dots[index].classList.add('active');
+        counter.textContent = String(index + 1).padStart(2, '0');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
